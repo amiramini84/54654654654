@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>صفحه ورود</title>
+
+ 
+  <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.rtl.min.css">
+
+  
+  <link rel="stylesheet" href="style_login.css" >
+
+  <style>
+    
+  </style>
+</head>
+
+<body>
+
+  <div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="login-card">
+      <h1>خوش آمدید</h1>
+      <form id="login-form" autocomplete="off">
+        <div class="mb-3">
+          <input type="text" id="username" class="form-control" placeholder="نام کاربری">
+        </div>
+        <div class="mb-3">
+          <input type="password" id="password" class="form-control" placeholder="رمز عبور">
+        </div>
+        <div id="error-msg" class="error"></div>
+        <div id="success-msg" class="success"></div>
+        <button type="submit" class="btn btn-login mt-2">ورود</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const errorMsg = document.getElementById('error-msg');
+    const successMsg = document.getElementById('success-msg');
+
+    const validUsername = '403755177';
+    const validPassword = '1404';
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      errorMsg.style.display = 'none';
+      successMsg.style.display = 'none';
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (username === validUsername && password === validPassword) {
+        successMsg.textContent = 'ورود موفقیت‌آمیز بود!';
+        successMsg.style.display = 'block';
+        setTimeout(() => {
+          window.location.href = "about_me.html";
+        }, 1000);
+      } else {
+        errorMsg.textContent = 'نام کاربری یا رمز عبور اشتباه است.';
+        errorMsg.style.display = 'block';
+      }
+    });
+  </script>
+
+</body>
+</html>
